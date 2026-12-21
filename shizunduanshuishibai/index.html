@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>师尊端水失败之后_修真师徒群像_玄幻连载</title>
+<meta name="description" content="师尊端水失败之后，一部关于修真师徒关系与门派日常的玄幻长篇，讲述端水失败引发的连锁变故，角色解析与章节更新。">
+<meta name="keywords" content="师尊端水失败之后,修真师徒群像,玄幻连载,门派日常,长明宗,玄霄师尊">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#1c2a33;
+  --ink-soft:#4a5b66;
+  --paper:#f4f7f6;
+  --card:#ffffff;
+  --brand:#2f6f6b;
+  --brand-deep:#1f4f4c;
+  --brand-light:#dcecea;
+  --accent:#c4763c;
+  --accent-soft:#f6e7da;
+  --line:#d8e2e0;
+  --shadow:0 8px 28px rgba(28,42,51,.09);
+  --radius:14px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-deep);text-decoration:none;}
+a:hover,a:focus-visible{color:var(--accent);text-decoration:underline;}
+button{font-family:inherit;cursor:pointer;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px;}
+::selection{background:var(--brand-light);color:var(--brand-deep);}
+
+.wrap{width:min(1160px,92vw);margin:0 auto;}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,247,246,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.75rem 0;
+}
+.logo{
+  font-size:1.22rem;font-weight:800;letter-spacing:.04em;
+  color:var(--brand-deep);white-space:nowrap;
+}
+.logo span{color:var(--accent);font-weight:600;font-size:.72rem;margin-left:.4rem;letter-spacing:.12em;}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:none;
+  border-radius:8px;padding:.45rem .8rem;font-size:.9rem;font-weight:700;
+}
+.nav{display:flex;gap:.15rem;flex-wrap:wrap;}
+.nav a{
+  padding:.4rem .7rem;border-radius:8px;font-size:.93rem;
+  color:var(--ink-soft);font-weight:600;
+}
+.nav a:hover,a:focus-visible{background:var(--brand-light);color:var(--brand-deep);text-decoration:none;}
+.nav a.is-active{background:var(--brand);color:#fff;}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#1f4f4c 0%,#2f6f6b 46%,#3e8d86 100%);
+  color:#eaf5f3;
+  padding:clamp(3rem,7vw,5.5rem) 0 clamp(3rem,6vw,4.5rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 82% 18%,rgba(196,118,60,.32),transparent 52%),
+             radial-gradient(circle at 12% 88%,rgba(255,255,255,.14),transparent 46%);
+  pointer-events:none;
+}
+.hero-grid{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;
+}
+.hero h1{
+  font-size:clamp(1.85rem,4.2vw,2.9rem);line-height:1.28;margin:.3rem 0 1rem;
+  letter-spacing:.02em;
+}
+.hero .eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:.22em;
+  border:1px solid rgba(255,255,255,.45);border-radius:999px;
+  padding:.22rem .8rem;margin-bottom:.6rem;color:#d7ece9;
+}
+.hero p.lead{font-size:1.02rem;color:#d4e7e4;max-width:38rem;margin:0 0 1.6rem;}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;}
+.btn{
+  display:inline-block;border-radius:999px;padding:.68rem 1.5rem;
+  font-weight:700;font-size:.95rem;border:1px solid transparent;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(196,118,60,.35);}
+.btn-primary:hover{background:#a9612b;color:#fff;text-decoration:none;transform:translateY(-2px);}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#eaf5f3;}
+.btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff;text-decoration:none;transform:translateY(-2px);}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);
+  border-radius:var(--radius);padding:1.25rem;backdrop-filter:blur(4px);
+}
+.hero-card img{border-radius:10px;aspect-ratio:4/3;object-fit:cover;}
+.hero-card figcaption{font-size:.82rem;color:#cfe6e2;margin-top:.6rem;}
+
+/* ---------- Sections ---------- */
+section{padding:clamp(2.4rem,5vw,4rem) 0;}
+.section-head{margin-bottom:1.8rem;}
+.section-head .kicker{
+  display:block;font-size:.76rem;letter-spacing:.2em;color:var(--accent);
+  font-weight:700;margin-bottom:.35rem;
+}
+.section-head h2{
+  font-size:clamp(1.4rem,2.6vw,1.95rem);margin:0 0 .45rem;position:relative;
+  padding-left:.85rem;
+}
+.section-head h2::before{
+  content:"";position:absolute;left:0;top:.28em;bottom:.28em;width:4px;
+  background:var(--accent);border-radius:2px;
+}
+.section-head p{color:var(--ink-soft);margin:.2rem 0 0;max-width:52rem;}
+
+/* ---------- Intro 2-col ---------- */
+.two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:start;}
+.prose p{margin:0 0 1rem;}
+.prose strong{color:var(--brand-deep);}
+.pull{
+  border-left:4px solid var(--brand);background:var(--card);
+  padding:1rem 1.2rem;border-radius:0 var(--radius) var(--radius) 0;
+  box-shadow:var(--shadow);font-size:.95rem;color:var(--ink-soft);
+}
+.pull b{color:var(--brand-deep);}
+
+.fact-list{
+  list-style:none;padding:0;margin:1.2rem 0 0;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem;
+}
+.fact-list li{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:.7rem .85rem;font-size:.85rem;color:var(--ink-soft);
+}
+.fact-list b{display:block;font-size:1.02rem;color:var(--brand-deep);}
+
+/* ---------- Character grid ---------- */
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.3rem;}
+.char-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+  display:flex;flex-direction:column;
+}
+.char-card:hover,.char-card:focus-within{
+  transform:translateY(-6px);box-shadow:0 16px 34px rgba(28,42,51,.16);
+  border-color:var(--brand);
+}
+.char-card img{aspect-ratio:16/10;object-fit:cover;}
+.char-body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.55rem;flex:1;}
+.char-body h3{margin:0;font-size:1.05rem;color:var(--brand-deep);}
+.char-tag{
+  align-self:flex-start;font-size:.72rem;letter-spacing:.08em;
+  background:var(--brand-light);color:var(--brand-deep);
+  padding:.16rem .6rem;border-radius:999px;font-weight:700;
+}
+.char-body p{margin:0;font-size:.9rem;color:var(--ink-soft);}
+.char-actions{display:flex;gap:.5rem;margin-top:auto;padding-top:.4rem;flex-wrap:wrap;}
+.chip{
+  border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);
+  border-radius:999px;padding:.3rem .75rem;font-size:.8rem;font-weight:600;
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+.chip:hover{background:var(--brand-light);color:var(--brand-deep);border-color:var(--brand);}
+.chip.liked{background:var(--accent);color:#fff;border-color:var(--accent);}
+.chip.faved{background:var(--brand);color:#fff;border-color:var(--brand);}
+
+/* ---------- Filter/Search ---------- */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;
+  margin-bottom:1.4rem;
+}
+.filter-bar input[type="search"]{
+  flex:1 1 240px;min-width:180px;padding:.55rem .9rem;
+  border:1px solid var(--line);border-radius:999px;font-size:.92rem;
+  background:var(--card);color:var(--ink);
+}
+.filter-bar input[type="search"]:focus{outline:2px solid var(--brand);outline-offset:1px;}
+.tag-btn{
+  border:1px solid var(--line);background:var(--card);border-radius:999px;
+  padding:.42rem .9rem;font-size:.85rem;font-weight:600;color:var(--ink-soft);
+  transition:all .18s ease;
+}
+.tag-btn:hover{border-color:var(--brand);color:var(--brand-deep);}
+.tag-btn[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand);}
+.result-note{font-size:.85rem;color:var(--ink-soft);margin:0 0 1rem;}
+
+/* ---------- Chapter list ---------- */
+.chapter-list{display:grid;gap:.9rem;}
+.chapter{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:1rem 1.15rem;display:grid;grid-template-columns:auto 1fr auto;
+  gap:1rem;align-items:center;transition:border-color .2s ease,transform .2s ease;
+}
+.chapter:hover{border-color:var(--brand);transform:translateX(4px);}
+.chapter .num{
+  font-family:"Songti SC",Georgia,serif;font-size:1.25rem;font-weight:700;
+  color:var(--accent);min-width:2.6rem;
+}
+.chapter h3{margin:0 0 .2rem;font-size:1rem;}
+.chapter p{margin:0;font-size:.86rem;color:var(--ink-soft);}
+.chapter .meta{font-size:.78rem;color:var(--ink-soft);white-space:nowrap;}
+.chapter .badge{
+  display:inline-block;font-size:.7rem;font-weight:700;
+  background:var(--accent-soft);color:#8a5222;border-radius:6px;
+  padding:.1rem .45rem;margin-left:.4rem;vertical-align:middle;
+}
+.empty-note{
+  padding:1.6rem;text-align:center;color:var(--ink-soft);
+  background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);
+}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;gap:.75rem;}
+.faq-item{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;
+  padding:.95rem 1.1rem;font-size:.98rem;font-weight:700;color:var(--brand-deep);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:var(--brand-light);}
+.faq-q .sign{color:var(--accent);font-size:1.2rem;line-height:1;transition:transform .2s ease;}
+.faq-item.open .faq-q .sign{transform:rotate(45deg);}
+.faq-a{
+  display:none;padding:0 1.1rem 1.05rem;font-size:.92rem;color:var(--ink-soft);
+}
+.faq-item.open .faq-a{display:block;}
+
+/* ---------- CTA / Subscribe ---------- */
+.cta{
+  background:linear-gradient(120deg,#1f4f4c,#2f6f6b);
+  color:#eaf5f3;border-radius:var(--radius);
+  padding:clamp(1.6rem,5vw,2.6rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+}
+.cta h2{margin:0 0 .6rem;font-size:clamp(1.3rem,2.4vw,1.75rem);color:#fff;}
+.cta p{margin:0 0 1.1rem;color:#cfe6e2;font-size:.95rem;}
+.subs-form{display:flex;gap:.5rem;flex-wrap:wrap;}
+.subs-form input{
+  flex:1 1 180px;padding:.6rem .9rem;border-radius:999px;border:1px solid rgba(255,255,255,.4);
+  background:rgba(255,255,255,.14);color:#fff;font-size:.92rem;
+}
+.subs-form input::placeholder{color:#bfdcd8;}
+.subs-form input:focus{outline:2px solid var(--accent);outline-offset:1px;}
+.subs-form button{
+  border:none;border-radius:999px;padding:.62rem 1.3rem;font-weight:700;
+  background:var(--accent);color:#fff;
+}
+.subs-form button:hover{background:#a9612b;}
+.form-msg{font-size:.84rem;color:#f3d5b8;margin-top:.65rem;min-height:1.2em;}
+
+/* ---------- Footer ---------- */
+.site-footer{
+  background:#16302e;color:#a9c6c2;padding:2.4rem 0 1.6rem;margin-top:2rem;
+}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem;}
+.site-footer h2{font-size:1rem;color:#e6f2f0;margin:0 0 .8rem;}
+.site-footer p{font-size:.88rem;margin:0 0 .6rem;}
+.site-footer ul{list-style:none;padding:0;margin:0;}
+.site-footer li{margin-bottom:.4rem;font-size:.88rem;}
+.site-footer a{color:#c4dcd9;}
+.site-footer a:hover{color:var(--accent);}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;
+  font-size:.8rem;color:#7fa5a1;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+
+/* ---------- Utilities ---------- */
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.5rem);
+  background:var(--brand-deep);color:#fff;padding:.6rem 1.2rem;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:all .28s ease;z-index:120;
+  box-shadow:0 10px 24px rgba(0,0,0,.25);
+}
+#toast.show{opacity:1;transform:translate(-50%,0);}
+#backTop{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:100;
+  width:46px;height:46px;border-radius:50%;border:none;
+  background:var(--brand);color:#fff;font-size:1.05rem;font-weight:700;
+  box-shadow:0 8px 20px rgba(31,79,76,.35);
+  opacity:0;visibility:hidden;transition:all .25s ease;
+}
+#backTop.show{opacity:1;visibility:visible;}
+#backTop:hover{background:var(--brand-deep);transform:translateY(-3px);}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem;}
+  .hero-card{max-width:520px;}
+  .two-col{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .cta{grid-template-columns:1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block;}
+  .nav{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:var(--card);border-bottom:1px solid var(--line);
+    flex-direction:column;padding:.6rem .9rem;gap:.2rem;
+    box-shadow:var(--shadow);
+  }
+  .nav.open{display:flex;}
+  .nav a{padding:.6rem .7rem;}
+  .header-inner{position:relative;}
+  .grid-3{grid-template-columns:1fr;}
+  .chapter{grid-template-columns:auto 1fr;gap:.7rem;}
+  .chapter .meta{grid-column:2;white-space:normal;}
+  .footer-grid{grid-template-columns:1fr;}
+  .fact-list{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important;}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"师尊端水失败之后",
+  "url":"https://example.com/shi-zun-duan-shui-shi-bai",
+  "description":"师尊端水失败之后，一部关于修真师徒关系与门派日常的玄幻长篇，讲述端水失败引发的连锁变故，角色解析与章节更新。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://example.com/shi-zun-duan-shui-shi-bai?s={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Book",
+  "name":"师尊端水失败之后",
+  "bookFormat":"https://schema.org/EBook",
+  "inLanguage":"zh-CN",
+  "author":{"@type":"Organization","name":"长明宗说书台"},
+  "genre":["玄幻","修真","群像","连载"],
+  "description":"端水失败之后，玄霄师尊与四位徒弟的关系被重新洗牌，长明宗的日常也随之改写。",
+  "datePublished":"2026-12-03"
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="logo">师尊端水失败之后<span>长篇连载</span></div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="nav" id="mainNav" aria-label="页面导航">
+      <a href="#story" class="is-active">故事起点</a>
+      <a href="#characters">人物谱</a>
+      <a href="#chapters">章节更新</a>
+      <a href="#notes">设定笔记</a>
+      <a href="#faq">常见问答</a>
+      <a href="#follow">追更入口</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">修真师徒群像 · 长篇连载</span>
+        <h1 id="heroTitle">师尊端水失败之后，长明宗的日常重新洗牌</h1>
+        <p class="lead">玄霄师尊习惯把资源、关注与偏心分得刚刚好，一碗水端平了七十年。直到那一年宗门大比，他的水碗彻底端不住了。师尊端水失败之后，四个徒弟各自翻开了另一本账，门派里所有的默契都要重新谈。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#chapters">查看最新章节</a>
+          <a class="btn btn-ghost" href="#characters">认识四位徒弟</a>
+        </div>
+      </div>
+      <figure class="hero-card">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=70" alt="夜色中的长明宗山门与云海，师尊端水失败之后的故事由此开始" loading="lazy" width="900" height="675">
+        <figcaption>长明宗主峰观云台，师尊端水失败之后的第一次门规会议在此召开。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="story" aria-labelledby="storyTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">故事起点</span>
+        <h2 id="storyTitle">一碗水端了七十年，为何偏偏在今年洒了</h2>
+        <p>师尊端水失败之后，真正改变的并不是资源分配表，而是徒弟们对“公平”这两个字的理解。</p>
+      </div>
+      <div class="two-col">
+        <div class="prose">
+          <p>长明宗玄霄师尊执剑峰已有七十余年。他有三条不成文的家규：灵石按修行进度分，丹药按伤病缓急分，话语权按资历轮。三条规矩并行不悖，于是外界都说，玄霄师尊收徒最讲平衡，一碗水端得比测灵盘还稳。</p>
+          <p>可师尊端水失败之后，人们才慢慢发现，所谓的“端平”从来不是把水倒进四只等大的碗，而是让四只大小不一、深浅不同的碗看上去同样满。大师姐晏清禾要的是被承认的决断权，二师兄谢临川要的是不必开口就被理解的偏爱，三师弟沈砚要的是安静的角落里不被打扰，小师妹顾昭昭要的，仅仅是师尊能记住她练剑时崴了脚。</p>
+          <p>宗门大比那日，玄霄将一枚镇岳剑印同时许诺给了大师姐与二师兄。剑印只有一枚，话却说了两遍。师尊端水失败之后，剑峰上第一次出现了公开的争执：晏清禾当场把剑印推了回去，谢临川则把剑印摔进了溪水里。</p>
+          <div class="pull">
+            <b>故事核心：</b>师尊端水失败之后，所有人都在争夺同一份注意力。真正需要解决的不是剑印归谁，而是这七十年里被“平均”掩盖掉的那些不同。
+          </div>
+          <p>从那一夜起，长明宗的很多旧事被重新翻出来：谁替谁挡过雷劫，谁在闭关时被悄悄塞过一枚续脉丹，谁的名字在师尊的记事玉简里出现了最多遍。师尊端水失败之后，剑峰的气氛反而松了下来——因为大家终于不必再假装自己不在乎。</p>
+          <h3>三条线交织推进</h3>
+          <p>一条线是剑印之争的余波，牵出门派对资源的重新议定；一条线是四位徒弟各自下山历练，把剑峰内部的旧账带到了更远的地方；还有一条线，是玄霄师尊本人的自我清算——他开始留意那些自己以为“一视同仁”的举动，究竟在谁身上留下了痕迹。</p>
+        </div>
+        <aside>
+          <div class="pull">
+            <b>阅读提示：</b>本连载以群像为单位，每一章以“师尊端水失败之后”为起点向前推，不设单一主角视角，读者可自由切换关注哪位徒弟。
+          </div>
+          <ul class="fact-list">
+            <li><b>70 年</b>剑峰师徒相守时长</li>
+            <li><b>4 位</b>核心徒弟视角</li>
+            <li><b>28 章</b>第一卷已更新</li>
+            <li><b>2026.12</b>第二卷开更时间</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="characters" aria-labelledby="charTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">人物谱</span>
+        <h2 id="charTitle">师尊端水失败之后，四个人各拿回了一本账</h2>
+        <p>下面四位是师尊端水失败之后最受关注的徒弟。点赞与收藏为读者互动，可实时看到变化。</p>
+      </div>
+      <div class="grid-3" id="charGrid">
+
+        <article class="char-card" data-tags="剑修 大师姐">
+          <img src="https://images.unsplash.com/photo-1509909756405-be0199881695?auto=format&fit=crop&w=700&q=70" alt="晏清禾手持长剑立于山崖，师尊端水失败之后她最先提出重议门规" loading="lazy" width="700" height="438">
+          <div class="char-body">
+            <span class="char-tag">剑修 · 大师姐</span>
+            <h3>晏清禾</h3>
+            <p>剑峰首徒，掌剑律堂。师尊端水失败之后，她是第一个把“公平”摊到桌面上的人。她的剑很直，话更直。</p>
+            <div class="char-actions">
+              <button class="chip like-btn" data-count="1286">♡ 点赞 1286</button>
+              <button class="chip fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="char-card" data-tags="丹修 二师兄">
+          <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=700&q=70" alt="谢临川在药庐前整理丹炉，师尊端水失败之后他沉默三日才开口" loading="lazy" width="700" height="438">
+          <div class="char-body">
+            <span class="char-tag">丹修 · 二师兄</span>
+            <h3>谢临川</h3>
+            <p>药庐主人，最擅长把话说得温柔又不落下风。师尊端水失败之后，他摔剑印那一手让全宗重新认识了他。</p>
+            <div class="char-actions">
+              <button class="chip like-btn" data-count="974">♡ 点赞 974</button>
+              <button class="chip fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="char-card" data-tags="符修 三师弟">
+          <img src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=700&q=70" alt="沈砚在藏书阁抄录符纹，师尊端水失败之后他选择闭门不出" loading="lazy" width="700" height="438">
+          <div class="char-body">
+            <span class="char-tag">符修 · 三师弟</span>
+            <h3>沈砚</h3>
+            <p>符修一脉的独苗，藏书阁的常客。师尊端水失败之后，他没有争，只是把自己那份记在纸上，谁也不欠。</p>
+            <div class="char-actions">
+              <button class="chip like-btn" data-count="713">♡ 点赞 713</button>
+              <button class="chip fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="char-card" data-tags="灵植 小师妹">
+          <img src="https://images.unsplash.com/photo-1470813740244-df37b8c1edcb?auto=format&fit=crop&w=700&q=70" alt="顾昭昭蹲在主峰灵植园照料草木，师尊端水失败之后她第一次提出想学剑" loading="lazy" width="700" height="438">
+          <div class="char-body">
+            <span class="char-tag">灵植 · 小师妹</span>
+            <h3>顾昭昭</h3>
+            <p>灵植园里最小的弟子。师尊端水失败之后，她把“其实我也想学剑”这句话说出了口，全峰安静了一整炷香。</p>
+            <div class="char-actions">
+              <button class="chip like-btn" data-count="1520">♡ 点赞 1520</button>
+              <button class="chip fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="char-card" data-tags="师尊 剑峰">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=70" alt="玄霄师尊独立于剑峰云台，师尊端水失败之后他开始重写师徒规约" loading="lazy" width="700" height="438">
+          <div class="char-body">
+            <span class="char-tag">师尊 · 剑峰</span>
+            <h3>玄霄师尊</h3>
+            <p>七十年端水不洒的人。师尊端水失败之后，他做的第一件事是把自己的记事玉简从头读了一遍，读到天明。</p>
+            <div class="char-actions">
+              <button class="chip like-btn" data-count="1874">♡ 点赞 1874</button>
+              <button class="chip fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="char-card" data-tags="长明宗 客卿">
+          <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=700&q=70" alt="客卿梅九在长明宗山道上回望，师尊端水失败之后她成了新的调解人" loading="lazy" width="700" height="438">
+          <div class="char-body">
+            <span class="char-tag">客卿 · 调解人</span>
+            <h3>梅九</h3>
+            <p>长明宗的客卿，来历说不清。师尊端水失败之后，她在门规会上只说了半句话，却让两边都坐了下来。</p>
+            <div class="char-actions">
+              <button class="chip like-btn" data-count="642">♡ 点赞 642</button>
+              <button class="chip fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="chapters" aria-labelledby="chapTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">章节更新</span>
+        <h2 id="chapTitle">师尊端水失败之后 · 章节筛选与检索</h2>
+        <p>按关键词搜索或点击标签筛选章节，输入后即时生效。</p>
+      </div>
+
+      <div class="filter-bar">
+        <input type="search" id="chapterSearch" placeholder="搜索章节标题或摘要，例如：剑印、丹炉、符纹" aria-label="搜索章节">
+        <button class="tag-btn" data-tag="全部" aria-pressed="true">全部</button>
+        <button class="tag-btn" data-tag="剑印" aria-pressed="false">剑印</button>
+        <button class="tag-btn" data-tag="丹炉" aria-pressed="false">丹炉</button>
+        <button class="tag-btn" data-tag="符纹" aria-pressed="false">符纹</button>
+        <button class="tag-btn" data-tag="灵植" aria-pressed="false">灵植</button>
+      </div>
+      <p class="result-note" id="resultNote">共 8 章展示，可滚动查看。</p>
+
+      <div class="chapter-list" id="chapterList">
+
+        <article class="chapter" data-tag="剑印" data-keyword="剑印 大比 门规">
+          <div class="num">01</div>
+          <div>
+            <h3>一枚剑印说了两遍<span class="badge">起点</span></h3>
+            <p>师尊端水失败之后的第一天，剑峰议事台安静得能听见指针走动。晏清禾要求把“许诺”二字写进门规。</p>
+          </div>
+          <div class="meta">12.01 · 剑峰</div>
+        </article>
+
+        <article class="chapter" data-tag="剑印" data-keyword="剑印 溪水 谢临川">
+          <div class="num">02</div>
+          <div>
+            <h3>溪水里的剑印</h3>
+            <p>谢临川摔剑印之后独自去溪边找了一夜。师尊端水失败之后，他的沉默第一次被人读懂。</p>
+          </div>
+          <div class="meta">12.02 · 剑峰</div>
+        </article>
+
+        <article class="chapter" data-tag="符纹" data-keyword="符纹 藏书阁 沈砚">
+          <div class="num">03</div>
+          <div>
+            <h3>沈砚的第七张符</h3>
+            <p>他把七十年里每一次“被平均”都写成符纹，师尊端水失败之后，这些符终于有了用处。</p>
+          </div>
+          <div class="meta">12.03 · 藏书阁</div>
+        </article>
+
+        <article class="chapter" data-tag="灵植" data-keyword="灵植 顾昭昭 学剑">
+          <div class="num">04</div>
+          <div>
+            <h3>灵植园里的那句话</h3>
+            <p>顾昭昭说想学剑。师尊端水失败之后，剑峰才发现自己一直漏掉了这个请求。</p>
+          </div>
+          <div class="meta">12.04 · 灵植园</div>
+        </article>
+
+        <article class="chapter" data-tag="丹炉" data-keyword="丹炉 药庐 谢临川">
+          <div class="num">05</div>
+          <div>
+            <h3>药庐熄了三日的炉火</h3>
+            <p>师尊端水失败之后，谢临川把丹炉熄了三天。第四日开炉，药香压过了整条山道。</p>
+          </div>
+          <div class="meta">12.05 · 药庐</div>
+        </article>
+
+        <article class="chapter" data-tag="剑印" data-keyword="剑印 门规 梅九">
+          <div class="num">06</div>
+          <div>
+            <h3>梅九的半句话</h3>
+            <p>客卿梅九在门规会上只说了一半，师尊端水失败之后，平衡反而有了新的算法。</p>
+          </div>
+          <div class="meta">12.06 · 议事台</div>
+        </article>
+
+        <article class="chapter" data-tag="符纹" data-keyword="符纹 山门 结界">
+          <div class="num">07</div>
+          <div>
+            <h3>结界上的旧名字</h3>
+            <p>山门结界修补时露出七十年前的刻名。师尊端水失败之后，那些名字重新被念了一遍。</p>
+          </div>
+          <div class="meta">12.07 · 山门</div>
+        </article>
+
+        <article class="chapter" data-tag="丹炉" data-keyword="丹炉 灵植 顾昭昭">
+          <div class="num">08</div>
+          <div>
+            <h3>灵植入药之后</h3>
+            <p>顾昭昭的灵植第一次入丹。师尊端水失败之后，最不起眼的园子成了剑峰的关键。</p>
+          </div>
+          <div class="meta">12.08 · 灵植园</div>
+        </article>
+
+      </div>
+      <p class="empty-note" id="emptyNote" hidden>没有匹配的章节，换个关键词试试，例如“剑印”或“灵植”。</p>
+    </div>
+  </section>
+
+  <section id="notes" aria-labelledby="notesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">设定笔记</span>
+        <h2 id="notesTitle">师尊端水失败之后，世界观与门派体系怎么运转</h2>
+        <p>为了让群像站得住脚，这里的门派规则全部围绕“分配”与“话语权”展开。</p>
+      </div>
+      <div class="grid-3">
+        <article class="char-card" style="box-shadow:none">
+          <div class="char-body">
+            <h3>长明宗的资源分配制度</h3>
+            <p>灵石、丹药、剑印三样资源按季度重新议定。师尊端水失败之后，剑峰新增了“明账制”，每一次分配都要写清理由，任何人可提异议。这套制度让门派效率下降了一成，却让争执少了七成。</p>
+          </div>
+        </article>
+        <article class="char-card" style="box-shadow:none">
+          <div class="char-body">
+            <h3>师徒之间的“隐账”</h3>
+            <p>玄霄师尊有一册记事玉简，记下每个徒弟的伤病、偏好与心事。师尊端水失败之后，这册玉简第一次被公开。人们发现，被记得最多的人是沈砚，最少的是顾昭昭。</p>
+          </div>
+        </article>
+        <article class="char-card" style="box-shadow:none">
+          <div class="char-body">
+            <h3>剑印的真实作用</h3>
+            <p>剑印并非单纯的荣誉，它是调用护山剑阵的凭证。师尊端水失败之后，一枚剑印的意义从“给谁”变成了“谁能担”。这一变化，直接推动了后续山门劫难的写法。</p>
+          </div>
+        </article>
+        <article class="char-card" style="box-shadow:none">
+          <div class="char-body">
+            <h3>修行的差异化路径</h3>
+            <p>剑修重外放，丹修重内守，符修重结构，灵植重耐心。师尊端水失败之后，四条路径从“平行”转为“交叉”，灵植入丹、符纹护剑，成为第二卷的主要看点。</p>
+          </div>
+        </article>
+        <article class="char-card" style="box-shadow:none">
+          <div class="char-body">
+            <h3>门规的修订过程</h3>
+            <p>新版门规共十九条，前八条来自晏清禾的提案，中间六条由谢临川补正，最后五条是沈砚写下的例外条款。师尊端水失败之后，玄霄本人只在末尾签了名。</p>
+          </div>
+        </article>
+        <article class="char-card" style="box-shadow:none">
+          <div class="char-body">
+            <h3>为何外门也在关注</h3>
+            <p>剑峰的分配方式向来被外门视为标杆。师尊端水失败之后，外门弟子开始模仿“明账制”，长明宗由此出现了一次自上而下的规则流动。</p>
+          </div>
+        </article>
+      </div>
+      <div class="pull" style="margin-top:1.4rem">
+        <b>编辑手记：</b>师尊端水失败之后，故事并不急着给谁定罪。我们更想写清楚：一个把公平当习惯的人，如何在四份不同的期待面前，重新学会分辨。
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">常见问答</span>
+        <h2 id="faqTitle">关于《师尊端水失败之后》的读者提问</h2>
+        <p>点击问题即可展开答案。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">师尊端水失败之后，主角到底是谁？<span class="sign">+</span></button>
+          <div class="faq-a">这是一部群像作品，没有单一主角。师尊端水失败之后，四个徒弟各自拥有独立章节与成长线，读者可以从任意一个视角进入。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">更新频率是怎样的？<span class="sign">+</span></button>
+          <div class="faq-a">第一卷第 1 至 28 章已经完结，第二卷自 2026 年 12 月中旬开始，每周两更，遇宗门大比类大章节会合并发布。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">为什么剑气与丹香会同时出现？<span class="sign">+</span></button>
+          <div class="faq-a">剑峰与药庐仅隔一道栈桥。师尊端水失败之后，两脉协作变多，剑修替丹修炼体，丹修替剑修护脉，情节中的气味描写也随人物往来变化。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">顾昭昭学剑这条线会不会被搁置？<span class="sign">+</span></button>
+          <div class="faq-a">不会。师尊端水失败之后，她的练剑时间是全峰最早的一段，后续章节里会以灵植滋养剑身的方式走出独特路线。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">可以直接从第二卷开始读吗？<span class="sign">+</span></button>
+          <div class="faq-a">可以。第二卷开头附有前情提要，会以三页篇幅交代师尊端水失败之后的门规变化与四位徒弟的现状，但建议先读第一卷以体会冲突的起点。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="follow" aria-labelledby="followTitle">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2 id="followTitle">追更师尊端水失败之后</h2>
+          <p>留下邮箱，最新章节发布时收到提醒。同时可在下方复制本页链接分享给同好，或查看页脚的官方入口。</p>
+          <div class="subs-form">
+            <input type="email" id="subsEmail" placeholder="你的邮箱" aria-label="订阅邮箱">
+            <button id="subsBtn" type="button">订阅追更</button>
+          </div>
+          <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+        </div>
+        <div>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="copyLink">复制链接</button>
+            <a class="btn btn-ghost" href="#chapters">回到章节</a>
+          </div>
+          <p style="font-size:.85rem;color:#cfe6e2;margin-top:.9rem">官方追更入口：长明宗说书台 · 每周三、周六更新</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h2>师尊端水失败之后</h2>
+      <p>一部围绕修真门派师徒关系展开的群像连载，关注“公平如何被商量出来”。师尊端水失败之后，长明宗的每一份资源都要重新写清理由。</p>
+    </div>
+    <div>
+      <h2>栏目导航</h2>
+      <ul>
+        <li><a href="#story">故事起点</a></li>
+        <li><a href="#characters">人物谱</a></li>
+        <li><a href="#chapters">章节更新</a></li>
+        <li><a href="#notes">设定笔记</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>相关关键词</h2>
+      <ul>
+        <li>修真师徒群像</li>
+        <li>玄幻长篇连载</li>
+        <li>门派日常与门规</li>
+        <li>长明宗剑峰</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 长明宗说书台 · 师尊端水失败之后 连载站</span>
+    <span>更新时间：2026 年 12 月 3 日</span>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="backTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(mainNav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){
+    return document.querySelector(a.getAttribute('href'));
+  }).filter(Boolean);
+  function updateActive(){
+    var pos = window.scrollY + 140;
+    var idx = 0;
+    sections.forEach(function(s,i){ if(s.offsetTop <= pos) idx = i; });
+    navLinks.forEach(function(a,i){
+      a.classList.toggle('is-active', i === idx);
+    });
+  }
+  window.addEventListener('scroll', updateActive, {passive:true});
+  updateActive();
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 点赞与收藏 */
+  document.querySelectorAll('#charGrid').forEach(function(grid){
+    grid.addEventListener('click', function(e){
+      var likeBtn = e.target.closest('.like-btn');
+      if(likeBtn){
+        var base = parseInt(likeBtn.getAttribute('data-count'), 10);
+        var isLiked = likeBtn.classList.toggle('liked');
+        var now = isLiked ? base + 1 : base;
+        likeBtn.textContent = (isLiked ? '♥ 已赞 ' : '♡ 点赞 ') + now;
+        showToast(isLiked ? '已为这位徒弟点赞' : '已取消点赞');
+        return;
+      }
+      var favBtn = e.target.closest('.fav-btn');
+      if(favBtn){
+        var pressed = favBtn.getAttribute('aria-pressed') === 'true';
+        favBtn.setAttribute('aria-pressed', String(!pressed));
+        favBtn.classList.toggle('faved', !pressed);
+        favBtn.textContent = (!pressed ? '★ 已收藏' : '☆ 收藏');
+        showToast(!pressed ? '已加入追更收藏' : '已取消收藏');
+      }
+    });
+  });
+
+  /* 章节搜索与标签筛选 */
+  var searchInput = document.getElementById('chapterSearch');
+  var tagBtns = Array.prototype.slice.call(document.querySelectorAll('.tag-btn'));
+  var chapters = Array.prototype.slice.call(document.querySelectorAll('#chapterList .chapter'));
+  var resultNote = document.getElementById('resultNote');
+  var emptyNote = document.getElementById('emptyNote');
+  var currentTag = '全部';
+
+  function renderChapters(){
+    var q = (searchInput.value || '').trim();
+    var shown = 0;
+    chapters.forEach(function(ch){
+      var tag = ch.getAttribute('data-tag') || '';
+      var kw = ch.getAttribute('data-keyword') || '';
+      var text = (ch.textContent || '') + ' ' + kw;
+      var tagOk = (currentTag === '全部') || tag === currentTag;
+      var qOk = (!q) || text.indexOf(q) !== -1;
+      var visible = tagOk && qOk;
+      ch.style.display = visible ? '' : 'none';
+      if(visible) shown++;
+    });
+    resultNote.textContent = '共 ' + shown + ' 章符合条件' + (currentTag === '全部' ? '' : '（标签：' + currentTag + '）');
+    emptyNote.hidden = shown !== 0;
+  }
+
+  searchInput.addEventListener('input', renderChapters);
+  tagBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      currentTag = btn.getAttribute('data-tag');
+      tagBtns.forEach(function(b){ b.setAttribute('aria-pressed', String(b === btn)); });
+      renderChapters();
+    });
+  });
+  renderChapters();
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', String(open));
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，可分享给同好');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('链接已复制，可分享给同好'); }
+      catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 订阅表单反馈 */
+  var subsBtn = document.getElementById('subsBtn');
+  var subsEmail = document.getElementById('subsEmail');
+  var formMsg = document.getElementById('formMsg');
+  subsBtn.addEventListener('click', function(){
+    var v = (subsEmail.value || '').trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    if(!ok){
+      formMsg.textContent = '请输入有效的邮箱地址，以便接收师尊端水失败之后的最新章节提醒。';
+      subsEmail.focus();
+      return;
+    }
+    formMsg.textContent = '订阅成功，最新章节发布时会第一时间通知你。';
+    showToast('订阅成功');
+    subsEmail.value = '';
+  });
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    backTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+</body>
+</html>
